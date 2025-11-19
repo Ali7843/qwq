@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BICSL Training Portal - Ministry of Health</title>
+    <style>
+        /* Import Luxury Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500&family=Helvetica+Neue:wght@300;400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00a859;
+            --gold: #d4af37;
+            --dark: #000000;
+            --light: #ffffff;
+            --grey: #f9f9f9;
+            --text-grey: #666666;
+            --transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--light);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Luxury Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(30px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .header-top {
+            text-align: center;
+            padding: 0.75rem;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: var(--dark);
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            color: var(--dark);
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            color: var(--gold);
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 3.5rem;
+            list-style: none;
+        }
+
+        .nav-center a {
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+            font-weight: 400;
+        }
+
+        .nav-center a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--dark);
+            transition: var(--transition);
+        }
+
+        .nav-center a:hover::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--dark);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 100px;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #f8f8f8 0%, #ffffff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.08;
+            position: absolute;
+            top: 0;
+            left: 0;
+            filter: grayscale(100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-grey);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            letter-spacing: 12px;
+            margin-bottom: 2.5rem;
+            color: var(--dark);
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            max-width: 650px;
+            color: var(--text-grey);
+            margin: 0 auto 4rem;
+            font-weight: 300;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.7s;
+        }
+
+        .hero-actions {
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.9s;
+        }
+
+        .luxury-btn {
+            padding: 1.2rem 3.5rem;
+            background: var(--dark);
+            color: var(--light);
+            border: 1px solid var(--dark);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 400;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .luxury-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .luxury-btn:hover::before {
+            left: 0;
+        }
+
+        .luxury-btn:hover {
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .luxury-btn-outline {
+            background: transparent;
+            color: var(--dark);
+            border: 1px solid var(--dark);
+            margin-left: 1.5rem;
+        }
+
+        .luxury-btn-outline:hover {
+            background: var(--dark);
+            color: var(--light);
+            border-color: var(--dark);
+        }
+
+        .luxury-btn-small {
+            padding: 0.8rem 2rem;
+            font-size: 0.75rem;
+            margin-top: 1rem;
+            z-index: 5;
+            position: relative;
+        }
+
+        /* Modules Section */
+        .modules {
+            padding: 10rem 5rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            background: var(--light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .section-subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-grey);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--dark);
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 0;
+        }
+
+        .module-card {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            background: var(--grey);
+            transition: var(--transition);
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
+        }
+
+        .module-card-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            transition: var(--transition);
+            background: linear-gradient(to bottom, rgba(255,255,255,0.95), rgba(249,249,249,0.98));
+        }
+
+        .module-card:hover .module-card-content {
+            background: linear-gradient(to bottom, rgba(0,168,89,0.97), rgba(0,100,50,0.99));
+        }
+
+        .module-number {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: var(--text-grey);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            font-weight: 400;
+        }
+
+        .module-card:hover .module-number {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .module-icon {
+            font-size: 3.5rem;
+            margin-bottom: 2.5rem;
+            transition: var(--transition);
+            filter: grayscale(100%);
+            opacity: 0.7;
+        }
+
+        .module-card:hover .module-icon {
+            transform: scale(1.15);
+            filter: grayscale(0%);
+            opacity: 1;
+            color: var(--light);
+        }
+
+        .module-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            transition: var(--transition);
+            margin-bottom: 1rem;
+        }
+
+        .module-card:hover .module-title {
+            color: var(--light);
+        }
+
+        .module-desc {
+            font-size: 0.9rem;
+            text-align: center;
+            color: var(--text-grey);
+            opacity: 0;
+            transition: var(--transition);
+            line-height: 1.6;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .module-card:hover .module-desc {
+            opacity: 1;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .quiz-btn {
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .module-card:hover .quiz-btn {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Quiz Modal */
+        .quiz-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .quiz-modal.active {
+            display: flex;
+        }
+
+        .quiz-content {
+            background: var(--light);
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: fadeIn 0.4s ease;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quiz-header {
+            background: var(--dark);
+            color: var(--light);
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .quiz-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-progress {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .quiz-body {
+            padding: 4rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-container {
+            opacity: 0;
+            transform: translateX(20px);
+            transition: var(--transition);
+        }
+
+        .question-container.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .question {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+
+        .question-number {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .answers {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .answer-option {
+            padding: 1.5rem 2rem;
+            background: var(--grey);
+            border: 1px solid rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .answer-option:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateX(10px);
+        }
+
+        .answer-option.selected {
+            border-color: var(--dark);
+            background: var(--dark);
+            color: var(--light);
+        }
+
+        .answer-option.correct {
+            border-color: var(--primary);
+            background: rgba(0, 168, 89, 0.1);
+            position: relative;
+        }
+
+        .answer-option.correct::after {
+            content: '✓';
+            position: absolute;
+            right: 1.5rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .answer-option.incorrect {
+            border-color: #cc0000;
+            background: rgba(204, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .answer-option.incorrect::after {
+            content: '✗';
+            position: absolute;
+            right: 1.5rem;
+            color: #cc0000;
+            font-size: 1.5rem;
+        }
+
+        .quiz-footer {
+            padding: 2rem 4rem;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-close {
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 2.5rem;
+            cursor: pointer;
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .quiz-close:hover {
+            color: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        .quiz-nav {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .quiz-btn-nav {
+            padding: 0.8rem 2.5rem;
+            background: var(--dark);
+            color: var(--light);
+            border: 1px solid var(--dark);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 400;
+        }
+
+        .quiz-btn-nav:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .quiz-btn-nav:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: var(--grey);
+            color: var(--text-grey);
+            border-color: rgba(0,0,0,0.1);
+        }
+
+        .quiz-results {
+            text-align: center;
+            padding: 4rem;
+            display: none;
+        }
+
+        .quiz-results.active {
+            display: block;
+        }
+
+        .result-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .result-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-grey);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .result-score {
+            font-size: 4rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            margin: 2rem 0;
+            letter-spacing: 2px;
+        }
+
+        .certificate-btn {
+            background: var(--dark);
+            color: var(--light);
+            border: 1px solid var(--dark);
+            padding: 1.2rem 3rem;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-right: 1rem;
+        }
+
+        .certificate-btn:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .retry-btn {
+            background: transparent;
+            color: var(--dark);
+            border: 1px solid var(--dark);
+            padding: 1.2rem 3rem;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .retry-btn:hover {
+            background: var(--dark);
+            color: var(--light);
+        }
+
+        .question-counter {
+            font-size: 0.9rem;
+            color: var(--text-grey);
+            letter-spacing: 1px;
+        }
+
+        /* Help Assistant */
+        .help-button {
+            position: fixed;
+            bottom: 3rem;
+            right: 3rem;
+            width: 70px;
+            height: 70px;
+            background: var(--dark);
+            color: var(--light);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            z-index: 999;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .help-button:hover {
+            transform: scale(1.15);
+            background: var(--primary);
+            box-shadow: 0 15px 50px rgba(0, 168, 89, 0.3);
+        }
+
+        .help-button.pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 168, 89, 0.4); }
+            70% { box-shadow: 0 0 0 30px rgba(0, 168, 89, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 168, 89, 0); }
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 10rem;
+            right: 3rem;
+            width: 420px;
+            height: 600px;
+            background: var(--light);
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.1);
+            z-index: 998;
+            display: none;
+            flex-direction: column;
+            animation: slideUp 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .chat-window.active {
+            display: flex !important;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .chat-header {
+            background: var(--dark);
+            color: var(--light);
+            padding: 1.8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chat-close:hover {
+            color: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            background: var(--grey);
+            scroll-behavior: smooth;
+        }
+
+        .chat-message {
+            margin-bottom: 1.8rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-message.assistant {
+            text-align: left;
+        }
+
+        .chat-message.user {
+            text-align: right;
+        }
+
+        .message-bubble {
+            display: inline-block;
+            padding: 1rem 1.5rem;
+            background: var(--light);
+            border: 1px solid rgba(0,0,0,0.05);
+            max-width: 80%;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            border-radius: 8px;
+            font-weight: 300;
+        }
+
+        .chat-message.user .message-bubble {
+            background: var(--dark);
+            color: var(--light);
+            border: 1px solid var(--dark);
+        }
+
+        .chat-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .option-btn {
+            padding: 0.85rem;
+            background: var(--light);
+            border: 1px solid rgba(0,0,0,0.1);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 400;
+            border-radius: 4px;
+        }
+
+        .option-btn:hover {
+            background: var(--dark);
+            color: var(--light);
+            border-color: var(--dark);
+        }
+
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            background: var(--light);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.85rem;
+            border: 1px solid rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+            font-family: inherit;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--dark);
+        }
+
+        .send-btn {
+            padding: 0.85rem 1.5rem;
+            background: var(--dark);
+            color: var(--light);
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 4px;
+        }
+
+        .send-btn:hover {
+            background: var(--primary);
+        }
+
+        /* Solution Explanation */
+        .solution-explanation {
+            background: rgba(212, 175, 55, 0.08);
+            border-left: 3px solid var(--gold);
+            padding: 1.5rem 2rem;
+            margin-top: 2rem;
+            display: none;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--text-grey);
+        }
+
+        .solution-explanation.active {
+            display: block;
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 8rem 5rem;
+            background: var(--dark);
+            color: var(--light);
+            text-align: center;
+            position: relative;
+        }
+
+        .video-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .video-placeholder:hover {
+            opacity: 1;
+        }
+
+        .video-container:hover .video-placeholder {
+            transform: scale(1.02);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: var(--text-grey);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .scroll-indicator:hover {
+            color: var(--gold);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .nav-center {
+                display: none;
+            }
+
+            .hero {
+                margin-top: 90px;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+                letter-spacing: 6px;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .modules, .features {
+                padding: 6rem 2rem;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .quiz-content {
+                max-height: 85vh;
+            }
+
+            .quiz-body {
+                padding: 2rem;
+            }
+
+            .quiz-footer {
+                padding: 1.5rem 2rem;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+            }
+
+            .answer-option {
+                padding: 1rem 1.5rem;
+            }
+
+            .chat-window {
+                width: calc(100% - 2rem);
+                right: 1rem;
+                left: 1rem;
+                height: 70vh;
+            }
+
+            .help-button {
+                bottom: 2rem;
+                right: 2rem;
+                width: 60px;
+                height: 60px;
+            }
+
+            .quiz-results {
+                padding: 2rem;
+            }
+
+            .result-score {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-top">
+        Ministry of Health - Kingdom of Saudi Arabia
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">BICSL</div>
+            <ul class="nav-center">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#modules">Modules</a></li>
+                <li><a href="#excellence">Excellence</a></li>
+                <li><a href="#video">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="icon-btn" onclick="alert('Search functionality coming soon')" aria-label="Search">🔍</button>
+                <button class="icon-btn" onclick="toggleHelp()" aria-label="Help Chat">💬</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><rect fill='%23000' width='1200' height='800'/><circle cx='600' cy='400' r='200' fill='%23d4af37' opacity='0.05'/></svg>" class="hero-image" alt="Luxury background">
+        <div class="hero-content">
+            <div class="hero-subtitle">Infection Prevention & Control</div>
+            <h1 class="hero-title">BICSL</h1>
+            <p class="hero-description">
+                Basic Infection Control Skills License - A mandatory certification program 
+                ensuring excellence in healthcare safety and infection prevention standards 
+                across the Kingdom of Saudi Arabia.
+            </p>
+            <div class="hero-actions">
+                <button class="luxury-btn" onclick="document.getElementById('modules').scrollIntoView({behavior: 'smooth'})">
+                    Explore Training
+                </button>
+                <button class="luxury-btn luxury-btn-outline" onclick="showInfo()">
+                    Learn More
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('modules').scrollIntoView({behavior: 'smooth'})">↓</div>
+    </section>
+
+    <section class="modules" id="modules">
+        <div class="section-header">
+            <div class="section-subtitle">Seven Essential Components</div>
+            <h2 class="section-title">Training Modules</h2>
+        </div>
+        <div class="modules-grid">
+            <div class="module-card" onclick="showModule('hh', event)">
+                <div class="module-card-content">
+                    <div class="module-number">01</div>
+                    <div class="module-icon">🧼</div>
+                    <h3 class="module-title">Hand Hygiene</h3>
+                    <p class="module-desc">Master the five moments protocol and proper handwashing techniques for optimal infection prevention.</p>
+                    <button class="luxury-btn luxury-btn-small quiz-btn" onclick="startQuiz('hh', event)">Take Quiz</button>
+                </div>
+            </div>
+
+            <div class="module-card" onclick="showModule('ppe', event)">
+                <div class="module-card-content">
+                    <div class="module-number">02</div>
+                    <div class="module-icon">🦺</div>
+                    <h3 class="module-title">Personal Protective Equipment</h3>
+                    <p class="module-desc">Comprehensive donning and doffing excellence for all PPE categories.</p>
+                    <button class="luxury-btn luxury-btn-small quiz-btn" onclick="startQuiz('ppe', event)">Take Quiz</button>
+                </div>
+            </div>
+
+            <div class="module-card" onclick="showModule('spill', event)">
+                <div class="module-card-content">
+                    <div class="module-number">03</div>
+                    <div class="module-icon">⚠️</div>
+                    <h3 class="module-title">Spill Kit Management</h3>
+                    <p class="module-desc">Biological hazard protocols and safe cleanup procedures for healthcare environments.</p>
+                    <button class="luxury-btn luxury-btn-small quiz-btn" onclick="startQuiz('spill', event)">Take Quiz</button>
+                </div>
+            </div>
+
+            <div class="module-card" onclick="showModule('nsi', event)">
+                <div class="module-card-content">
+                    <div class="module-number">04</div>
+                    <div class="module-icon">💉</div>
+                    <h3 class="module-title">Needle Stick Injury</h3>
+                    <p class="module-desc">Prevention strategies and immediate response procedures for sharps injuries.</p>
+                    <button class="luxury-btn luxury-btn-small quiz-btn" onclick="startQuiz('nsi', event)">Take Quiz</button>
+                </div>
+            </div>
+
+            <div class="module-card" onclick="showModule('tbp', event)">
+                <div class="module-card-content">
+                    <div class="module-number">05</div>
+                    <div class="module-icon">🛡️</div>
+                    <h3 class="module-title">Transmission Precautions</h3>
+                    <p class="module-desc">Contact, droplet, and airborne isolation protocols for patient safety.</p>
+                    <button class="luxury-btn luxury-btn-small quiz-btn" onclick="startQuiz('tbp', event)">Take Quiz</button>
+                </div>
+            </div>
+
+            <div class="module-card" onclick="showModule('fit', event)">
+                <div class="module-card-content">
+                    <div class="module-number">06</div>
+                    <div class="module-icon">😷</div>
+                    <h3 class="module-title">Respirator Fit Testing</h3>
+                    <p class="module-desc">N95 qualification, certification, and annual retesting requirements.</p>
+                    <button class="luxury-btn luxury-btn-small quiz-btn" onclick="startQuiz('fit', event)">Take Quiz</button>
+                </div>
+            </div>
+
+            <div class="module-card" onclick="showModule('papr', event)">
+                <div class="module-card-content">
+                    <div class="module-number">07</div>
+                    <div class="module-icon">🔋</div>
+                    <h3 class="module-title">PAPR Systems</h3>
+                    <p class="module-desc">Powered air purifying respirators for high-risk procedures and environments.</p>
+                    <button class="luxury-btn luxury-btn-small quiz-btn" onclick="startQuiz('papr', event)">Take Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="divider-section">
+        <h2 class="divider-title">Excellence in Healthcare Safety</h2>
+        <p class="divider-text">
+            The BICSL program represents the Ministry of Health's unwavering commitment to the highest 
+            standards of infection prevention and control. Each module is meticulously designed by experts 
+            to ensure healthcare professionals deliver exceptional care while maintaining the safety of 
+            patients, colleagues, and themselves across all healthcare settings in the Kingdom.
+        </p>
+        <button class="luxury-btn" style="background: var(--light); color: var(--dark);" onclick="toggleHelp()">
+            Speak with an Advisor
+        </button>
+    </section>
+
+    <section class="features" id="excellence">
+        <div class="section-header">
+            <div class="section-subtitle">Our Commitment</div>
+            <h2 class="section-title">The BICSL Standard</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">✓</div>
+                <h3 class="feature-title">Mandatory Excellence</h3>
+                <p class="feature-desc">Required certification for all healthcare workers ensuring universal compliance and patient safety.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">◆</div>
+                <h3 class="feature-title">International Standards</h3>
+                <p class="feature-desc">Aligned with WHO and CDC guidelines for global best practices in infection prevention.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Continuous Update</h3>
+                <p class="feature-desc">Regular program enhancements based on latest research, evidence, and global protocols.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">◈</div>
+                <h3 class="feature-title">Two-Year Validity</h3>
+                <p class="feature-desc">Extended certification period ensuring sustained competency with annual refreshers.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-section" id="video">
+        <div class="section-header">
+            <div class="section-subtitle">Experience BICSL</div>
+            <h2 class="section-title">Virtual Training Experience</h2>
+        </div>
+        <div class="video-container">
+            <div class="video-placeholder">
+                <span>▶</span>
+            </div>
+        </div>
+        <p style="margin-top: 3rem; color: rgba(255,255,255,0.7); font-weight: 300;">
+            Preview our immersive training modules and interactive learning platform
+        </p>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Training</h3>
+                <ul>
+                    <li><a href="#" onclick="showModule('hh', event); return false;">Hand Hygiene</a></li>
+                    <li><a href="#" onclick="showModule('ppe', event); return false;">PPE Training</a></li>
+                    <li><a href="#" onclick="showModule('fit', event); return false;">Fit Testing</a></li>
+                    <li><a href="#" onclick="showModule('papr', event); return false;">PAPR Systems</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#" onclick="showInfo(); return false;">About BICSL</a></li>
+                    <li><a href="#">Guidelines</a></li>
+                    <li><a href="#">Certification</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#" onclick="toggleHelp(); return false;">Contact Advisor</a></li>
+                    <li><a href="#">Book Training</a></li>
+                    <li><a href="#">Technical Support</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>GDIPC</h3>
+                <ul>
+                    <li><a href="mailto:gdipc@moh.gov.sa">gdipc@moh.gov.sa</a></li>
+                    <li><a href="http://www.gdipc.sa" target="_blank">www.gdipc.sa</a></li>
+                    <li><a href="#">Regional Offices</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2023 General Directorate of Infection Prevention and Control - Ministry of Health, Kingdom of Saudi Arabia</p>
+            <p style="margin-top: 1rem;">All rights reserved. BICSL is a registered certification program.</p>
+        </div>
+    </footer>
+
+    <!-- Help Assistant -->
+    <button class="help-button pulse" onclick="toggleHelp()" aria-label="Open chat assistant">
+        💬
+    </button>
+
+    <div class="chat-window" id="chatWindow" role="dialog" aria-label="BICSL Advisor Chat">
+        <div class="chat-header">
+            <h3>BICSL Advisor</h3>
+            <button class="chat-close" onclick="toggleHelp()" aria-label="Close chat">×</button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message assistant">
+                <div class="message-bubble">
+                    Welcome to BICSL Training Portal. How may I assist you today?
+                </div>
+            </div>
+            <div class="chat-options">
+                <button class="option-btn" onclick="chatOption('modules')">View Modules</button>
+                <button class="option-btn" onclick="chatOption('certification')">Certification Info</button>
+                <button class="option-btn" onclick="chatOption('requirements')">Requirements</button>
+                <button class="option-btn" onclick="chatOption('contact')">Contact Us</button>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()" aria-label="Send message">➤</button>
+        </div>
+    </div>
+
+    <!-- Module Modal -->
+    <div class="modal" id="moduleModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()" aria-label="Close modal">×</button>
+            <div class="modal-header">
+                <h2 id="modalTitle">Module Details</h2>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div class="quiz-modal" id="quizModal">
+        <div class="quiz-content">
+            <button class="quiz-close" onclick="closeQuizModal()" aria-label="Close quiz">×</button>
+            <div class="quiz-header">
+                <h2 id="quizTitle">Module Quiz</h2>
+                <div class="quiz-progress" id="quizProgress">Question 1 of 5</div>
+            </div>
+            <div class="quiz-body" id="quizBody">
+                <!-- Quiz questions loaded here -->
+            </div>
+            <div class="quiz-footer" id="quizFooter">
+                <div class="question-counter" id="questionCounter">1 / 5</div>
+                <div class="quiz-nav">
+                    <button class="quiz-btn-nav" onclick="prevQuestion()" id="prevBtn" disabled>Previous</button>
+                    <button class="quiz-btn-nav" onclick="nextQuestion()" id="nextBtn" disabled>Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data
+        const quizData = {
+            'hh': {
+                title: 'Hand Hygiene Mastery',
+                passingScore: 80,
+                questions: [
+                    {
+                        question: "According to WHO, when should hand hygiene be performed?",
+                        options: [
+                            "When hands are visibly dirty",
+                            "Before and after touching a patient",
+                            "After exposure to bodily fluids",
+                            "All of the above"
+                        ],
+                        correct: 3,
+                        explanation: "The WHO Five Moments for Hand Hygiene includes: before touching a patient, before clean/aseptic procedures, after body fluid exposure/risk, after touching a patient, and after touching patient surroundings."
+                    },
+                    {
+                        question: "What is the recommended duration for alcohol-based handrub?",
+                        options: [
+                            "10-15 seconds",
+                            "20-30 seconds",
+                            "40-60 seconds",
+                            "2-3 minutes"
+                        ],
+                        correct: 1,
+                        explanation: "Alcohol-based handrub should take 20-30 seconds to ensure adequate coverage and effectiveness. Handwashing with soap and water takes 40-60 seconds."
+                    },
+                    {
+                        question: "Which of the following is NOT part of proper hand hygiene technique?",
+                        options: [
+                            "Covering all surfaces of hands and fingers",
+                            "Washing up to the wrists",
+                            "Keeping fingernails long and polished",
+                            "Drying hands thoroughly"
+                        ],
+                        correct: 2,
+                        explanation: "Long nails and nail polish can harbor microorganisms. Standard 4 requires healthcare workers to keep fingernails short and natural."
+                    },
+                    {
+                        question: "What should you do if your hands are visibly soiled but no sink is available?",
+                        options: [
+                            "Use alcohol-based handrub anyway",
+                            "Wait until you find a sink",
+                            "Wipe hands with a paper towel",
+                            "Use chlorhexidine solution"
+                        ],
+                        correct: 1,
+                        explanation: "If hands are visibly soiled, alcohol-based handrub is not effective. You must wait and use soap and water at the nearest sink."
+                    },
+                    {
+                        question: "What percentage of healthcare-associated infections can be prevented by proper hand hygiene?",
+                        options: [
+                            "10-20%",
+                            "30-40%",
+                            "50-70%",
+                            "90-100%"
+                        ],
+                        correct: 2,
+                        explanation: "Studies show that proper hand hygiene can prevent 50-70% of healthcare-associated infections, making it the single most effective prevention measure."
+                    }
+                ]
+            },
+            'ppe': {
+                title: 'Personal Protective Equipment',
+                passingScore: 80,
+                questions: [
+                    {
+                        question: "In which order should PPE be donned?",
+                        options: [
+                            "Gloves → Gown → Mask → Eye Protection",
+                            "Gown → Mask → Eye Protection → Gloves",
+                            "Mask → Gown → Gloves → Eye Protection",
+                            "Eye Protection → Mask → Gown → Gloves"
+                        ],
+                        correct: 1,
+                        explanation: "Correct donning order: 1) Gown, 2) Mask/Respirator, 3) Eye Protection, 4) Gloves. This ensures proper protection and prevents contamination."
+                    },
+                    {
+                        question: "When should PPE be changed between patients?",
+                        options: [
+                            "Only if visibly soiled",
+                            "Between each patient contact",
+                            "Every 4 hours",
+                            "At the end of shift"
+                        ],
+                        correct: 1,
+                        explanation: "PPE must be changed between each patient contact to prevent cross-contamination, regardless of whether it appears soiled."
+                    },
+                    {
+                        question: "What is the most critical step when doffing contaminated gloves?",
+                        options: [
+                            "Pulling from the fingertips",
+                            "Using the gloved hand to remove the other",
+                            "Touching the outside of the gloves",
+                            "Removing gloves first before gown"
+                        ],
+                        correct: 3,
+                        explanation: "The correct sequence is to remove gloves first, then gown. For gloves: grasp outside of one glove, peel off, hold in gloved hand, slide ungloved finger under wrist of remaining glove, peel off over first glove."
+                    },
+                    {
+                        question: "Which PPE item should be removed last during doffing?",
+                        options: [
+                            "Gloves",
+                            "Gown",
+                            "Eye protection",
+                            "Mask/Respirator"
+                        ],
+                        correct: 3,
+                        explanation: "Mask/respirator should be removed last after all other PPE is off and hands are clean. This prevents touching the face with potentially contaminated hands."
+                    },
+                    {
+                        question: "What indicates a proper N95 respirator fit?",
+                        options: [
+                            "No gaps between face and respirator",
+                            "Can easily slip finger under edge",
+                            "One strap over head is sufficient",
+                            "Can smell odors through respirator"
+                        ],
+                        correct: 0,
+                        explanation: "A proper N95 fit requires no air leaks. Perform a user seal check: inhale and exhale sharply - the respirator should collapse slightly and remain sealed to face."
+                    }
+                ]
+            }
+        };
+
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let quizSubmitted = false;
+
+        // Quiz Functions
+        function startQuiz(moduleId, event) {
+            event.stopPropagation();
+            
+            currentQuiz = moduleId;
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            quizSubmitted = false;
+            
+            const quiz = quizData[moduleId];
+            document.getElementById('quizTitle').textContent = quiz.title;
+            
+            renderQuestion();
+            
+            document.getElementById('quizModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderQuestion() {
+            const quiz = quizData[currentQuiz];
+            const question = quiz.questions[currentQuestionIndex];
+            
+            document.getElementById('quizProgress').textContent = `Question ${currentQuestionIndex + 1} of ${quiz.questions.length}`;
+            document.getElementById('questionCounter').textContent = `${currentQuestionIndex + 1} / ${quiz.questions.length}`;
+            
+            const quizBody = document.getElementById('quizBody');
+            quizBody.innerHTML = `
+                <div class="question-container active">
+                    <span class="question-number">Question ${currentQuestionIndex + 1}</span>
+                    <div class="question">${question.question}</div>
+                    <div class="answers" id="answersContainer">
+                        ${question.options.map((option, index) => `
+                            <div class="answer-option" onclick="selectAnswer(${index})" data-index="${index}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="solution-explanation" id="explanation">
+                        <strong>Explanation:</strong> ${question.explanation}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            document.getElementById('nextBtn').disabled = userAnswers[currentQuestionIndex] === undefined;
+            
+            if (quizSubmitted) {
+                showAnswerFeedback();
+            }
+        }
+
+        function selectAnswer(answerIndex) {
+            if (quizSubmitted) return;
+            
+            userAnswers[currentQuestionIndex] = answerIndex;
+            
+            document.querySelectorAll('.answer-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            document.querySelector(`[data-index="${answerIndex}"]`).classList.add('selected');
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            const quiz = quizData[currentQuiz];
+            
+            if (currentQuestionIndex < quiz.questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                submitQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function submitQuiz() {
+            quizSubmitted = true;
+            
+            const quiz = quizData[currentQuiz];
+            let correct = 0;
+            
+            quiz.questions.forEach((q, index) => {
+                if (userAnswers[index] === q.correct) {
+                    correct++;
+                }
+            });
+            
+            const score = Math.round((correct / quiz.questions.length) * 100);
+            
+            const quizBody = document.getElementById('quizBody');
+            const quizFooter = document.getElementById('quizFooter');
+            
+            quizBody.innerHTML = `
+                <div class="quiz-results active">
+                    <div class="result-icon">${score >= quiz.passingScore ? '🏆' : '💪'}</div>
+                    <h2 class="result-title">${score >= quiz.passingScore ? 'Certified' : 'Keep Practicing'}</h2>
+                    <div class="result-score">${score}%</div>
+                    <p class="result-subtitle">
+                        You answered ${correct} out of ${quiz.questions.length} questions correctly.
+                        ${score >= quiz.passingScore ? 
+                            'Congratulations! You have passed this module quiz.' : 
+                            `You need ${quiz.passingScore}% to pass. Please review the material and try again.`
+                        }
+                    </p>
+                    <div>
+                        <button class="certificate-btn" onclick="downloadCertificate('${currentQuiz}', ${score})">
+                            Download Certificate
+                        </button>
+                        <button class="retry-btn" onclick="retryQuiz()">Retake Quiz</button>
+                    </div>
+                </div>
+            `;
+            
+            quizFooter.style.display = 'none';
+        }
+
+        function showAnswerFeedback() {
+            const quiz = quizData[currentQuiz];
+            const question = quiz.questions[currentQuestionIndex];
+            const userAnswer = userAnswers[currentQuestionIndex];
+            const correctAnswer = question.correct;
+            
+            document.querySelectorAll('.answer-option').forEach((option, index) => {
+                if (index === correctAnswer) {
+                    option.classList.add('correct');
+                } else if (index === userAnswer && index !== correctAnswer) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            document.getElementById('explanation').classList.add('active');
+        }
+
+        function retryQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            quizSubmitted = false;
+            document.getElementById('quizFooter').style.display = 'flex';
+            renderQuestion();
+        }
+
+        function downloadCertificate(moduleId, score) {
+            const module = moduleDetails[moduleId];
+            const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            
+            const certificateContent = `
+BICSL MODULE CERTIFICATE
+========================
+
+Certificate Number: BICSL-${moduleId.toUpperCase()}-${Date.now()}
+
+This certifies that
+[Your Name]
+
+has successfully completed the BICSL training module:
+
+${module.title}
+
+Score: ${score}%
+Date: ${date}
+
+Issued by:
+General Directorate of Infection Prevention and Control
+Ministry of Health, Kingdom of Saudi Arabia
+
+This certificate is valid for 2 years from the date of issue.
+
+Note: This is a simulated certificate for demonstration purposes.
+            `;
+            
+            const blob = new Blob([certificateContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `BICSL-Certificate-${moduleId.toUpperCase()}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function closeQuizModal() {
+            document.getElementById('quizModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            currentQuiz = null;
+        }
+
+        // Chat Assistant Functions
+        function toggleHelp() {
+            const chatWindow = document.getElementById('chatWindow');
+            const helpButton = document.querySelector('.help-button');
+            
+            chatActive = !chatActive;
+            
+            if (chatActive) {
+                chatWindow.classList.add('active');
+                helpButton.classList.remove('pulse');
+                document.getElementById('chatInput').focus();
+            } else {
+                chatWindow.classList.remove('active');
+            }
+        }
+
+        function chatOption(type) {
+            const chatBody = document.getElementById('chatBody');
+            
+            const userMessage = document.createElement('div');
+            userMessage.className = 'chat-message user';
+            userMessage.innerHTML = `<div class="message-bubble">${type.charAt(0).toUpperCase() + type.slice(1)}</div>`;
+            chatBody.appendChild(userMessage);
+            
+            setTimeout(() => {
+                const assistantMessage = document.createElement('div');
+                assistantMessage.className = 'chat-message assistant';
+                assistantMessage.innerHTML = `<div class="message-bubble">${chatResponses[type] || chatResponses['default']}</div>`;
+                chatBody.appendChild(assistantMessage);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 500);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const chatBody = document.getElementById('chatBody');
+                
+                const userMessage = document.createElement('div');
+                userMessage.className = 'chat-message user';
+                userMessage.innerHTML = `<div class="message-bubble">${message}</div>`;
+                chatBody.appendChild(userMessage);
+                
+                setTimeout(() => {
+                    const assistantMessage = document.createElement('div');
+                    assistantMessage.className = 'chat-message assistant';
+                    
+                    let response = chatResponses['default'];
+                    if (message.toLowerCase().includes('module')) response = chatResponses['modules'];
+                    else if (message.toLowerCase().includes('certificat')) response = chatResponses['certification'];
+                    else if (message.toLowerCase().includes('requirement')) response = chatResponses['requirements'];
+                    else if (message.toLowerCase().includes('contact')) response = chatResponses['contact'];
+                    
+                    assistantMessage.innerHTML = `<div class="message-bubble">${response}</div>`;
+                    chatBody.appendChild(assistantMessage);
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }, 800);
+                
+                input.value = '';
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Module Modal Functions
+        function showModule(moduleId, event) {
+            if (event && event.target && event.target.classList.contains('quiz-btn')) {
+                return;
+            }
+            
+            const modal = document.getElementById('moduleModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            const module = moduleDetails[moduleId];
+            if (module) {
+                modalTitle.textContent = module.title;
+                modalBody.innerHTML = module.content;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function showInfo() {
+            const modal = document.getElementById('moduleModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalTitle.textContent = 'About BICSL Certification';
+            modalBody.innerHTML = `
+                <h3>Program Overview</h3>
+                <p>The Basic Infection Control Skills License (BICSL) is the Ministry of Health's flagship certification program ensuring every healthcare worker in Saudi Arabia meets international standards for infection prevention and control.</p>
+                <h3>Mandatory Certification</h3>
+                <ul>
+                    <li>Required for all healthcare workers (clinical & non-clinical)</li>
+                    <li>Valid for 2 years from issue date</li>
+                    <li>Must be renewed before expiration</li>
+                    <li>Employers must verify certification status</li>
+                </ul>
+                <h3>International Alignment</h3>
+                <p>BICSL is aligned with WHO Core Components for Infection Prevention and Control and CDC guidelines, ensuring our healthcare workforce meets global best practices.</p>
+                <h3>Contact Information</h3>
+                <p><strong>General Directorate of Infection Prevention and Control (GDIPC)</strong><br>
+                Ministry of Health, Kingdom of Saudi Arabia<br>
+                Email: <a href="mailto:gdipc@moh.gov.sa">gdipc@moh.gov.sa</a><br>
+                Website: <a href="http://www.gdipc.sa" target="_blank">www.gdipc.sa</a><br>
+                Phone: +966-11-123-4567</p>
+            `;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('moduleModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            const moduleModal = document.getElementById('moduleModal');
+            const quizModal = document.getElementById('quizModal');
+            
+            if (event.target === moduleModal) {
+                closeModal();
+            }
+            if (event.target === quizModal) {
+                closeQuizModal();
+            }
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.section-header').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+
+        // Remove pulse animation after first interaction
+        document.querySelector('.help-button').addEventListener('click', function() {
+            this.classList.remove('pulse');
+        });
+    </script>
+</body>
+</html>
